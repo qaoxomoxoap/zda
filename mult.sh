@@ -33,6 +33,10 @@ echo "c) Generar música pel DACIA"
 echo "d) Recerca musical"
 echo "e) Convertir vídeo mkv a mp4"
 echo "f) Extreure àudio de vídeo"
+echo "g) Activar MINIDLNA servei"
+echo "h) Desactivar MINIDLNA servei"
+echo "i) Estat de MINIDLNA servei"
+
 echo "**********"
 echo
 echo "q) Sortir"
@@ -42,6 +46,28 @@ echo "**********"
 read opcio
 
 case $opcio in
+############### Activar MINIDLNA servei
+g)
+sudo systemctl enable minidlna.service
+sudo systemctl start minidlna.service
+echo
+bash $adr/sortida.sh
+;;
+
+############### Desactivar MINIDLNA servei
+h)
+sudo systemctl stop minidlna.service
+sudo systemctl disable minidlna.service
+echo
+bash $adr/sortida.sh
+;;
+
+############### Estat de MINIDLNA servei
+i)
+sudo systemctl status minidlna.service
+echo
+bash $adr/sortida.sh
+;;
 
 ############### Extreure àudio de vídeo
 f)
@@ -58,7 +84,7 @@ if [ "$peli" = "q" ]; then
 fi
 ffmpeg -i $peli -vn -acodec flac $tema.flac
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Convertir vídeo mkv a mp4
@@ -71,7 +97,7 @@ if [ "$peli" = "q" ]; then
 fi
 ffmpeg -i $peli -c copy $peli.mp4
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Recerca musical
@@ -88,7 +114,7 @@ if [ "$det" = "q" ]; then
 fi
 find /media/$USER/MUSIC*/ -type $det -iname "*$nom*" | more
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Generar música DACIA
@@ -101,7 +127,7 @@ fi
 cat *.mp3 > $disc.mp3
 mp3val $disc.mp3 -f -nb
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Pel·lícula per MPV
@@ -114,7 +140,7 @@ if [ "$peli" = "q" ]; then
 fi
 mpv $peli
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ###############  yt-dlp - youtube-dl
@@ -128,12 +154,12 @@ fi
 yt-dlp -f best $video
 echo
 echo "Vídeo descarregat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ################################################# Sortir
 q)
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ########### Opció invàlida
 *)

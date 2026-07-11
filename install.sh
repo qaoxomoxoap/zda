@@ -38,13 +38,13 @@ set -eu
 		sudo cp compt.sh /opt/zonadart/
 		sudo cp repo.sh /opt/zonadart/
 		sudo cp sec.sh /opt/zonadart/
-		sudo cp copsec.sh /opt/zonadart
 		sudo cp serv.sh /opt/zonadart/
 		sudo cp sist.sh /opt/zonadart/
 		sudo cp xarx.sh /opt/zonadart/
 		sudo cp util.sh /opt/zonadart/
 		sudo cp mult.sh /opt/zonadart/
 		sudo cp sortida.sh /opt/zonadart/
+		sudo cp neteja.sh /opt/zonadart/
 		sudo chown zonadart:zonadart /opt/zonadart/*
     sudo chmod 755 /opt/zonadart/*
     sudo ln -s /opt/zonadart/zonadart /usr/local/bin/zonadart

@@ -38,6 +38,7 @@ echo "h) RSS al terminal"
 echo "i) Termshark (Interactive Wireshark)"
 echo "j) Ample de banda d'aplicacions"
 echo "k) Envia fitxer via SSH a PTOLOMEO"
+echo "l) Llistat de ports oberts"
 echo "**********"
 echo
 echo "q) Sortir"
@@ -47,6 +48,12 @@ echo "**********"
 read opcio
 
 case $opcio in
+
+############### Llistat de ports oberts
+l)
+sudo ss -tulpen
+bash $adr/sortida.sh
+;;
 
 ############### Envia fitxer via SSH a PTOLOMEO
 k)
@@ -59,25 +66,25 @@ fi
 scp $fitxer zonadart@192.168.1.59:/home/zonadart/
 echo
 echo "Fitxer enviat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Ample de banda d'aplicacions
 j)
 sudo nethogs 
-sh $adr/sortida.sh
+bassh $adr/sortida.sh
 ;;
 
 ############### Termshark (Interactive Wireshark)
 i)
  termshark 
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### RSS al terminal
 h)
  newsbeuter 
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 
@@ -89,7 +96,7 @@ if [ "$clifiy" = "q" ]; then
     exit
   fi
   curl cli.fyi/$clifiy
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Actualitzar FreshRSS
@@ -97,7 +104,7 @@ f)
 echo "Actualitzar FreshRSS"
 echo
 sudo php /home/$USER/public_html/FreshRSS/FreshRSS-master/cli/actualize-user.php --user $USER
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
  
 ###########Ip de xarxa
@@ -109,7 +116,7 @@ echo
 echo "IP WAN: "
 # exec wget -q -O - checkip.dyndns.org|sed -e 's/.*Current IP Address: //' -e 's/<.*$//'
 curl -s http://checkip.dyndns.org/ | grep -o "[[:digit:].]\+"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ########## Càlculs de xarxes
@@ -127,19 +134,19 @@ fi
 ipcalc $ip/$sn
 echo "-----------------------------------"
 sipcalc $ip/$sn
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Configurar Networtk-Manager
 d)
 sudo nm-connection-editor
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### LLISTAT D'ORDINADORS
 e)
 sudo nmap -sP 192.168.1.0/24 | grep down -v
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Velocitat d'Internet
@@ -147,12 +154,12 @@ g)
 #speedtest-cli
 cd /home/zonadart/bin/speedtest/
 ./speedtest
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ################################################# Sortir
 q)
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ########### Opció invàlida
 *)

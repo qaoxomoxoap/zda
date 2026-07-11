@@ -18,8 +18,6 @@
 #       REVISIÓ:  03/07/18 13:56:11 CET
 #=================================================================
 
-#while :
-#do
 echo
 echo
 echo
@@ -34,7 +32,8 @@ echo "e) SISTEMA"
 echo "f) SERVIDORS"
 echo "g) UTILITATS"
 echo "h) MULTIMÈDIA"
-echo
+echo "i) NETEJA"
+
 echo "**********"
 echo
 echo "q) Sortir"
@@ -48,35 +47,39 @@ read opcio
 case $opcio in
 
 a)
-sh $adr/compt.sh
+bash $adr/compt.sh
 ;;
 
 b)
-sh $adr/repo.sh
+bash $adr/repo.sh
 ;;
 
 c)
-sh $adr/sec.sh
+bash $adr/sec.sh
 ;;
 
 d)
-sh $adr/xarx.sh
+bash $adr/xarx.sh
 ;;
 
 e)
-sh $adr/sist.sh
+bash $adr/sist.sh
 ;;
 
 f)
-sh $adr/serv.sh
+bash $adr/serv.sh
 ;;
 
 g)
-sh $adr/util.sh
+bash $adr/util.sh
 ;;
 
 h)
-sh $adr/mult.sh
+bash $adr/mult.sh
+;;
+
+i)
+bash $adr/neteja.sh
 ;;
 
 ################################################# Sortir

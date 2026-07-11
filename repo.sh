@@ -69,18 +69,18 @@ sudo apt -y autoremove
 
 # Limpiar archivos de configuración de paquetes paquetes desinstalados
 sudo apt autoclean
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Actualitzar paquets SNAP
 c)
 sudo snap refresh
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ################################################# Sortir
 q)
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ########### Opció invàlida
 *)

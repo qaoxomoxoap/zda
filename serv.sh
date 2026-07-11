@@ -41,9 +41,11 @@ echo "g) Arrancar servidor RYGEL"
 echo "h) Estat del servidor RYGEL"
 echo "i) Parar servidor RYGEL"
 echo "j) wagtail"
-echo "k) Start warp-svc.service"
-echo "l) Stop warp-svc.service"
-echo "m) Status warp-svc.service"
+# echo "k) Start warp-svc.service"
+# echo "l) Stop warp-svc.service"
+# echo "m) Status warp-svc.service"
+echo "k) Activar WARP"
+echo "l) Desactivar WARP"
 echo "**********"
 echo
 echo "q) Sortir"
@@ -54,24 +56,37 @@ read opcio
 
 case $opcio in
 
-############### Status warp-svc.service
-m)
-systemctl status warp-svc.service
-sh $adr/sortida.sh
+############### Desactivar WARP
+l)
+# sudo wg-quick down wgcf
+nmcli connection down wgcf
+bash $adr/sortida.sh
 ;;
 
+############### Activar WARP
+k)
+# sudo wg-quick up wgcf
+nmcli connection up wgcf
+bash $adr/sortida.sh
+;;
+
+############### Status warp-svc.service
+# m)
+# systemctl status warp-svc.service
+# sh $adr/sortida.sh
+# ;;
 
 ############### Stop warp-svc.service
-l)
-sudo systemctl stop warp-svc.service
-sh $adr/sortida.sh
-;;
+# l)
+# sudo systemctl stop warp-svc.service
+# sh $adr/sortida.sh
+# ;;
 
 ############### Start warp-svc.service
-k)
-sudo systemctl start warp-svc.service
-sh $adr/sortida.sh
-;;
+# k)
+# sudo systemctl start warp-svc.service
+# sh $adr/sortida.sh
+# ;;
 
 ################################################# Arrancar servidor MINIDLNA
 g)
@@ -81,14 +96,14 @@ g)
 systemctl enable --user --now rygel.service
 echo
 echo "Servidor RYGEL arrancat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ############### Estat del servidor MINIDLNA
 h)
 #sudo systemctl status minidlna.service
 systemctl status --user rygel.service
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ############### Parar servidor MINIDLNA
 i)
@@ -98,7 +113,7 @@ i)
 systemctl stop --user rygel.service
 echo
 echo "Servidor RYGEL aturat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ################################################# Wagtail
 j)
@@ -107,51 +122,54 @@ sudo su - zonadart
 source ~/wagtailvenv/bin/activate
 cd newproject
 python manage.py runserver 0.0.0.0:8000
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ################################################# Arrancar servidor HTTPS
 d)
-sudo systemctl start apache2.service
+sudo systemctl start php8.3-fpm
+sudo systemctl start apache2
 echo
 echo "Servidor HTTPS arrancat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ############### Estat del servidor HTTPS
 e)
-sudo systemctl status apache2.service
-sh $adr/sortida.sh
+sudo systemctl status apache2
+sudo systemctl status php8.3-fpm
+bash $adr/sortida.sh
 ;;
 ############### Parar servidor HTTPS
 f)
-sudo systemctl stop apache2.service
+sudo systemctl stop apache2
+sudo systemctl stop php8.3-fpm
 echo
 echo "Servidor HTTPS aturat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ############### Arrancar servidor FTP
 a)
 sudo systemctl start proftpd.service
 echo
 echo "Servidor FTP arrancat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Estat del servidor FTP
 b)
 sudo systemctl status proftpd.service
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ############### Parar servidor FTP
 c)
 sudo systemctl stop proftpd.service
 echo
 echo "Servidor FTP aturat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ###########################################################
 q)
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ########### Opció invàlida
 *)

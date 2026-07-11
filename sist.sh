@@ -1,4 +1,4 @@
-#!/bin/bash - 
+#!/bin/bash 
 #===============================================================================
 #
 #          FILE:  sist.sh
@@ -41,6 +41,7 @@ echo "k) Desfragmentar disc dur"
 echo "l) Conneixer l'estat de fragmentació d'un disc"
 echo "m) Reconfigurar pulseaudio"
 echo "n) Característiques del sistema"
+echo "o) Pre-calentadiscs externs de música"
 echo "**********"
 echo
 echo "q) Sortir"
@@ -54,19 +55,19 @@ case $opcio in
 ############### Actualitzar catxé de fonts
 a)
 sudo fc-cache -f -v
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Llistat particions disc dur
 b)
 lsblk -f
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ###############  infinality
 c)
 sudo bash /etc/fonts/infinality/infctl.sh setstyle
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ########### Muntar i desmuntar ISO's al disc dur
@@ -88,12 +89,12 @@ fi
 sudo mount -t iso9660 -o loop $iso /media/zonadart/ISO/
 echo
 echo "ISO muntada correctament a /media/zonadart/ISO/"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 umnt)
 sudo umount /media/zonadart/ISO/
 esac
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ###############  Manual simple de terminal
@@ -106,7 +107,7 @@ fi
 # sudo apt install manpages-es
 man --locale=es $comande
 # LANG=es_ES.utf8 man $comande 
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Alliberar memòria
@@ -141,14 +142,14 @@ sudo sleep 2s; sudo free
 echo ".....TOT CORRECTE....."
 echo "<---------------------------------------------------------->"
 echo "<---------------------------------------------------------->"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### prelink - https://ubunlog.com/mejora-el-funcionamiento-de-tu-sistema-y-aplicaciones-con-preload-y-prelink/
 g)
 sudo preload
 sudo prelink -amvR
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Activar server de python
@@ -156,7 +157,7 @@ h)
 echo "Introdueïx al navegador" $HOSTNAME":9500"
 echo "Per sortir, Ctrl+c"
 python -m SimpleHTTPServer 9500
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Estat General de l'Ordinador
@@ -194,14 +195,14 @@ sudo uptime
 printf "${cian}"
 echo "=================================="
 printf "${NC}"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Borrar snaps
 j)
 sudo sh /opt/zonadart/borrar-snaps.sh
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Desfragmentar disc dur
@@ -209,21 +210,21 @@ k)
 #sudo sh /opt/zonadart/desfrag.pl /home
 sudo e4defrag /
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Conneixer l'estat de fragmentació d'un disc
 l)
-sudo sh /opt/zonadart/frag.pl /home
+sudo bash /opt/zonadart/frag.pl /home
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Reconfigurar pulseaudio
 m)
 rm -r ~/.config/pulse; pulseaudio -k
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Caracterísitques del sistema
@@ -234,12 +235,22 @@ uname -a
 echo
 plasmashell -v
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
+;;
+
+################ Pre-calentadiscs externs de música"
+o)
+ls /media/zonadart/MUSIC1 > /dev/null 2>&1
+ls /media/zonadart/MUSIC2 > /dev/null 2>&1
+# ls /media/zonadart/MUSIC3 > /dev/null 2>&1
+sudo systemctl stop minidlna.service
+sudo systemctl start minidlna.service
+bash $adr/sortida.sh
 ;;
 
 ################################################# Sortir
 q)
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ########### Opció invàlida
 *)
@@ -249,7 +260,7 @@ esac
 
 export rojo=''
 export rojoI=''
-export rosaI=""
+export rosaI=''
 export amarillo=''
 export cian=''
 export azul=''

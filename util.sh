@@ -41,6 +41,8 @@ echo "k) Generar banner ASCII"
 echo "l) Generar missatge VACA"
 echo "m) Convertir pdf a text - espanyol"
 echo "n) Convertir pdf a text - català"
+echo "o) Veure metadades d'un fitxer"
+echo "p) Anticoagulants a Joplin"
 
 echo "**********"
 echo
@@ -52,9 +54,32 @@ read opcio
 
 case $opcio in
 
+############### Anticoagulants a Joplin
+p)
+cp /home/zonadart/MEGA/MEGAsync/zonadart/documents/CatSalut/gonçal/plà_medicació/anticoagulants.pdf  /home/zonadart/.config/joplin-desktop/resources/anticoagulants.pdf
+echo "Copia d'Anticoagulants realitzada"
+bash $adr/sortida.sh
+;;
+
+############### Veure metadades d'un fitxer
+o)
+ls -l
+echo 
+echo -n "Introdueïx nom del fitxer a veure metadades ('q' per sortir): "
+read metadades
+if [ "$metadades" = "q" ]; then
+  exit
+fi
+echo
+exiftool $metadades
+echo
+echo "Metadades del fitxer mostrades correctament"
+bash $adr/sortida.sh
+;;
+
 ############### Convertir pdf a text (català)
 n)
-ls -1 *.pdf
+ls -l *.pdf
 echo -n "Introdueïx nom del pdf a convertir - català ('q' per sortir): "
 read fitxer
 if [ "$fitxer" = "q" ]; then
@@ -63,12 +88,12 @@ fi
 ocrmypdf -l cat $fitxer llibre_ocr.pdf
 echo
 echo "Fitxer pdf textualitzat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Convertir pdf a text (espanyol)
 m)
-ls -1 *.pdf
+ls -l *.pdf
 echo -n "Introdueïx nom del pdf a convertir - espanyol ('q' per sortir): "
 read fitxer
 if [ "$fitxer" = "q" ]; then
@@ -77,7 +102,7 @@ fi
 ocrmypdf -l spa $fitxer libro_ocr.pdf
 echo
 echo "Fitxer pdf textualitzat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Generar missatge VACA
@@ -89,7 +114,7 @@ if [ "$phrv" = "q" ]; then
 fi
 cowsay $phrv
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Generar banner ASCII
@@ -101,20 +126,20 @@ if [ "$phrs" = "q" ]; then
 fi
 figlet $phrs
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 ############### Activar la webcam
 j)
 sudo modprobe -av uvcvideo
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Desactivar la webcam
 i)
 sudo modprobe -rv uvcvideo
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Localitzar fitxer o directori
@@ -126,12 +151,12 @@ if [ "$fitxer" = "q" ]; then
 fi
 plocate $fitxer
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Enviar fitxer a mòbil
 g)
-ls -1 
+ls -l 
 echo -n "Introdueïx nom del fitxer a enviar ('q' per sortir): "
 read fitxer
 if [ "$fitxer" = "q" ]; then
@@ -139,7 +164,7 @@ if [ "$fitxer" = "q" ]; then
 fi
 qrcp $fitxer
 echo
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Generar codi QR
@@ -152,8 +177,9 @@ fi
 curl qrenco.de/$qr
 echo
 echo "Missatge QR generat"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
+
 ############### Pi
 e)
 echo -n "Introdueïx número de decimals ('q' per sortir): "
@@ -162,7 +188,7 @@ if [ "$num" = "q" ]; then
     exit
   fi
 time echo "scale=$num; a(1)*4" | bc -l
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Desmuntar cryptical
@@ -172,19 +198,19 @@ c)
 #rm /home/zonadart/Nextcloud/Documents/dades.7z
 #mv /home/zonadart/crypt/dades.7z /home/zonadart/Nextcloud/Documents/.
 sudo cryptmount -u tutankamon
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Muntar cryptical. Paquet crypmount
 b)
 sudo cryptmount -m tutankamon
 echo -n "$HOME/tutankamon"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Optimitzar pdf
 d)
-ls -1 *.pdf
+ls -l *.pdf
 echo -n "Introdueïx nom del pdf a optimitzar ('q' per sortir): "
 read fitxer
 if [ "$fitxer" = "q" ]; then
@@ -196,22 +222,24 @@ mv optimizado.pdf $fitxer
 chmod 755 $fitxer
 echo
 echo "Fitxer pdf optimitzat correctament"
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
  
 ############### ALMANAQ
 a)
 ncal -3
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ################################################# Sortir
 q)
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
+
 ########### Opció invàlida
 *)
 echo Opció invàlida
+
 ###########################################################
 esac
 #done

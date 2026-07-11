@@ -70,7 +70,7 @@ if [ "$filori" = "q" ]; then
 fi
 filenc=${filori%%.*}
 gpg --output $filenc --decrypt $filori
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Encriptar fitxer
@@ -88,7 +88,7 @@ readonly correu="zonadart@autistici.org"
 #read filori
 gpg --output $filenca --encrypt --recipient $correu $filenc
 #shred -u $filori
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Còpia de seguretat de Keepassxc - MEGA
@@ -97,7 +97,7 @@ rsync -vazh $HOME/.config/keepassxc/zonadart.kdbx $HOME/MEGA/MEGAsync/zonadart/d
 #rsync -vazh $HOME/.config/keepassxc/angels_db.kdbx $HOME/MEGA/MEGAsync/zonadart/documents/configuracions/keepassxc/
 #rsync -vazh $HOME/.config/keepassxc/keepassxc.ini $HOME/MEGA/MEGAsync/zonadart/documents/configuracions/keepassxc/
 rsync -vazh $HOME/.config/keepassxc/zonadart.kdbx $HOME/public_html/files/
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Còpia de seguretat de MEGA - Keepassxc
@@ -114,7 +114,7 @@ e)
 rsync -vazh $HOME/MEGA/MEGAsync/zonadart/documents/configuracions/keepassxc/zonadart.kdbx $HOME/.config/keepassxc/
 #rsync -vazh $HOME/MEGA/MEGAsync/zonadart/documents/configuracions/keepassxc/angels_db.kdbx $HOME/.config/keepassxc/
 rsync -vazh $HOME/MEGA/MEGAsync/zonadart/documents/configuracions/keepassxc/keepassxc.ini $HOME/.config/keepassxc/
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Esbmt=single-columnrrar fitxer de forma segura
@@ -127,18 +127,18 @@ if [ "$caput" = "q" ]; then
 fi
 #shred -n 10 -uvz $caput
 wipe -rfi $caput
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Executar hBlock
 g)
 npx hblock
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Copia seguretat de Films
 h)
-sh $adr/copsec.sh
+bash $adr/copsec.sh
 #sh $adr/sortida.sh
 ;;
 
@@ -147,7 +147,7 @@ i)
 sudo systemctl stop clamav-freshclam
 sudo freshclam
 sudo systemctl start clamav-freshclam
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ############### Anàl·lisi de seguretat
@@ -182,12 +182,12 @@ echo -e "\n********** Resultat Anàl·lisi Rkhunter **********\n" >> "$LOGFILE"
 # El parámetro -rwo de Rkhunter sirve para alertar solo de los warnings
 sudo rkhunter -c -rwo >> "$LOGFILE";
 
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ################################################# Sortir
 q)
-sh $adr/sortida.sh
+bash $adr/sortida.sh
 ;;
 
 ########### Opció invàlida
